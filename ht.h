@@ -59,9 +59,6 @@ struct DoubleHashProber : public Prober<KeyType>
     /// The number of elements in the array above
     static const int DOUBLE_HASH_MOD_SIZE;
 
-    double resizeAlpha_;
-    size_t activeCount_;
-    size_t occupiedCount_;
 
     //==================================
     // Add data members, as desired
@@ -284,6 +281,10 @@ private:
 
     // ADD MORE DATA MEMBERS HERE, AS NECESSARY
 
+    double resizeAlpha_;
+    size_t activeCount_;
+    size_t occupiedCount_;
+
 };
 
 // ----------------------------------------------------------------------------
@@ -303,7 +304,7 @@ const HASH_INDEX_T HashTable<K,V,Prober,Hash,KEqual>::CAPACITIES[] =
 template<typename K, typename V, typename Prober, typename Hash, typename KEqual>
 HashTable<K,V,Prober,Hash,KEqual>::HashTable(
     double resizeAlpha, const Prober& prober, const Hasher& hash, const KEqual& kequal)
-       :  table_(CAPACITIES[0], nullptr), hash_(hash), kequal_(kequal), prober_(prober), totalProbes_(0), mIndex_(0), resizeAlpha_(resizeAlpha), activeCount_(0), occupiedCount(0)
+       :  table_(CAPACITIES[0], nullptr), hash_(hash), kequal_(kequal), prober_(prober), totalProbes_(0), mIndex_(0), resizeAlpha_(resizeAlpha), activeCount_(0), occupiedCount_(0)
 {
     // Initialize any other data members as necessary
 
@@ -366,7 +367,7 @@ void HashTable<K,V,Prober,Hash,KEqual>::remove(const KeyType& key)
 {
     HashItem* item = internalFind(key);
 
-    if(item !+ nullptr){
+    if(item != nullptr){
         item->deleted = true;
         --activeCount_;
     }
@@ -452,7 +453,7 @@ void HashTable<K,V,Prober,Hash,KEqual>::resize()
     std::vector<HashItem*> oldTable(CAPACITIES[mIndex_ + 1], nullptr);
 
     table_.swap(oldTable);
-    ++mIndex;
+    ++mIndex_;
 
     try{
         for(size_t i = 0; i < oldTable.size(); ++i){
@@ -480,6 +481,8 @@ void HashTable<K,V,Prober,Hash,KEqual>::resize()
             delete oldTable[i];
         }
     }
+
+    occupiedCount_ = activeCount_;
 
     
 }

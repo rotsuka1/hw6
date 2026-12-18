@@ -28,7 +28,7 @@ struct MyStringHash {
         for(int i = 4; i>= 0 && end > 0; --i){
             int start = (end > 6) ? end - 6 : 0;
 
-            for(int i = start; j < end; ++j){
+            for(int j = start; j < end; ++j){
                 w[i] = w[i] * 36ULL + letterDigitToNumber(k[j]);
             }
 
@@ -42,7 +42,7 @@ struct MyStringHash {
             result += w[i] * static_cast<unsigned long long>(rValues[i]);
         }
 
-        return static_cast<HAS_INDEX_T>(result);
+        return static_cast<HASH_INDEX_T>(result);
         // Add your code here
 
     }
